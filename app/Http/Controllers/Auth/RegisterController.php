@@ -39,6 +39,7 @@ class RegisterController extends Controller
 
     $request->session()->regenerate();
 
-    return redirect()->route('verification.notice');
+    return redirect()->route('verification.notice')
+    ->with('success', 'Verification email sent! Please check your inbox.');;
     }
 }

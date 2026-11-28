@@ -2,6 +2,7 @@
 <script setup>
 import { ref } from 'vue'; //creates reactive data
 import { Link, useForm } from '@inertiajs/vue3'; //link component for navigation and useForm for form handling or submission
+import FlashMessage from '../../Components/FlashMessage.vue';
 
 const showPassword = ref(false); //controls whether passw is visible or hidden
 
@@ -40,7 +41,7 @@ function submit() {
                 <div class="mobile-brand">
                     <img src="/public/Images/logo7.png" alt="Skate Awards" />
                     SKATING AWARDS</div>
-
+                <FlashMessage/>
                 <h2>Welcome back</h2>
                 <p class="subtitle">
                     Sign in to continue to your account.
@@ -90,9 +91,6 @@ function submit() {
 
                         <span v-if="form.errors.password" class="error">
                             {{ form.errors.password }}
-                        </span>
-                        <span v-if="form.errors.email && !form.password" class="error">
-                            {{ form.errors.email }}
                         </span>
                     </div>
 

@@ -1,5 +1,9 @@
 <script setup>
 import { Link, useForm } from '@inertiajs/vue3';
+import { ref } from 'vue';
+
+const showPassword = ref(false); //controls whether passw is visible or hidden
+const showPasswordConfirmation = ref(false);
 
 const props = defineProps({
     token: String,
@@ -53,27 +57,34 @@ function submit() {
                             id="email"
                             v-model="form.email"
                             type="email"
+                            autocomplete="email"
                             readonly
                         />
+
+                        <span v-if="form.errors.email" class="error">
+                            {{ form.errors.email }}
+                        </span>
                     </div>
 
                     <div class="form-group">
                         <label for="password">New password</label>
-
-                        <input
-                            id="password"
-                            v-model="form.password"
-                            type="password"
-                            autocomplete="new-password"
-                            required
-                        />
-                        <button
+                        <div class="password-wrapper">
+                            <input
+                               id="password"
+                               v-model="form.password"
+                               :type="showPassword ? 'text' : 'password'"
+                               placeholder="At least 8 characters"
+                               autocomplete="new-password"
+                               required
+                            />
+                            <button
                                 type="button"
                                 class="toggle-password"
                                 @click="showPassword = !showPassword"
                             >
                                 <i :class="showPassword ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
                             </button>
+                        </div>
 
                         <span v-if="form.errors.password" class="error">
                             {{ form.errors.password }}
@@ -84,20 +95,22 @@ function submit() {
                         <label for="password_confirmation">
                             Confirm new password
                         </label>
-
-                        <input
-                            id="password_confirmation"
-                            v-model="form.password_confirmation"
-                            type="password"
-                            autocomplete="new-password"
-                            required
-                        />
-                        <button
-                            type="button"
-                            class="toggle-password"
-                            @click="showPassword = !showPassword">
-                            <i :class="showPassword ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
-                        </button>
+                        <div class="password-wrapper">
+                            <input
+                                id="password_confirmation"
+                                v-model="form.password_confirmation"
+                                :type="showPasswordConfirmation ? 'text' : 'password'"
+                                placeholder="Re-enter your password"
+                                autocomplete="new-password"
+                                required
+                            />
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                @click="showPasswordConfirmation = !showPasswordConfirmation">
+                            <i :class="showPasswordConfirmation ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
+                            </button>
+                        </div>
                     </div>
 
                     <button

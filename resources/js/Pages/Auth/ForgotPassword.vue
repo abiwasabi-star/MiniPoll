@@ -1,5 +1,6 @@
 <script setup>
 import { Link, useForm } from '@inertiajs/vue3';
+import FlashMessage from '../../Components/FlashMessage.vue';
 
 const form = useForm({
     email: '',
@@ -14,6 +15,7 @@ function submit() {
 
 <template>
     <main class="auth-page">
+        <FlashMessage/>
         <section class="auth-brand">
             <div class="brand-content">
                 <span class="brand-label">THE SKATING AWARDS</span>
@@ -45,10 +47,6 @@ function submit() {
                     No worries! Enter your email address and
                     we'll send you a link to reset your password.
                 </p>
-
-                <div v-if="$page.props.flash?.status" class="success">
-                    {{ $page.props.flash.status }}
-                </div>
 
                 <form @submit.prevent="submit">
                     <div class="form-group">
